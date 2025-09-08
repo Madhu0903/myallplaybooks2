@@ -1,0 +1,10 @@
+---
+- hosts: all
+  become: true
+  tasks: 
+   - name: install multiple package
+     yum:
+       name: ['git', 'docker', 'tree', 'gcc', 'wget']
+       state: present
+
+

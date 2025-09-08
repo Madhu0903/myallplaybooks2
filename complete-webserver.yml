@@ -1,0 +1,32 @@
+---
+- hosts: all
+  become: true
+  tasks:
+    - name: install httpd
+      yum:
+        name: httpd
+        state: installed
+      when: ansible_os_family=="RedHat"
+    - name: service httpd
+      service:
+        name: httpd
+        state: started
+      when: ansible_os_family=="RedHat"
+    - name: install apache2
+      apt:
+        name: apache2
+        state: installed
+      when: ansible_os_family=="Debian"
+    - name: service apache2
+      service:
+        name: apache2
+        state: started
+      when: ansible_os_family=="Debian"
+    - name: copy index file
+      copy:
+        src: /home/ansadmin/index.html
+        dest: /home/ansadmin
+        mode: 0666
+      
+
+

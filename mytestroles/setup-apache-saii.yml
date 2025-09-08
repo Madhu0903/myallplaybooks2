@@ -1,0 +1,9 @@
+---
+- name: setup complete webserver
+  hosts: all
+  become: true
+  roles:
+    - setup-apache-role
+
+
+

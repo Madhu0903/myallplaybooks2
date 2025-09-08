@@ -1,0 +1,21 @@
+---
+# tasks file for setup-apache-role
+- name: install httpd pkg
+  yum:
+    name: "{{rh_pkg}}"
+    state: present
+  when: ansible_os_family=="RedHat"
+  notify: start httpd service
+- name: install apache2  pkg
+  apt:
+    name: "{{db_pkg}}"
+    state: present
+  when: ansible_os_family=="Debian"
+  notify: start apache2 service
+- name: copy index file
+  copy:
+    src: index.html
+    dest: /var/www/html
+    mode: 0666
+
+

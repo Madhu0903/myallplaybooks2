@@ -1,0 +1,10 @@
+---
+- hosts: webservers[1]
+  become: true
+  tasks:
+    - name: create directory
+      file:
+        path: /home/ansadmin/dir1
+        state: directory
+
+
